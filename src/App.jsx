@@ -1,3 +1,4 @@
+import WorkoutLog from "./components/WorkoutLog";
 import { useEffect, useState, useRef } from "react";
 import GenderSelector from "./components/GenderSelector";
 import Counter from "./components/Counter";
@@ -195,8 +196,9 @@ const App = () => {
             <BMIResult bmi={bmi} category={category} />
             <History history={history} onDelete={clearHistory} />
           </div>
-        </div>
-      </div>
+          </div>
+          <WorkoutLog />
+          </div>
     </div>
   );
 };
