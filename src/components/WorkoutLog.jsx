@@ -29,6 +29,8 @@ function WorkoutLog() {
   const [exercise, setExercise] = useState("");
   const [sets, setSets] = useState("");
   const [reps, setReps] = useState("");
+  // 조회할 날짜 상태
+  const [filterDate, setFilterDate] = useState("");
   // 운동 기록 저장
   useEffect(() => {
     localStorage.setItem("workoutRecords", JSON.stringify(records));
@@ -144,7 +146,20 @@ function WorkoutLog() {
 
       <h3>운동 기록 목록</h3>
 
-      {records.map((record) => (
+      <label>날짜별 조회</label>
+      <input
+      type="date"
+      value={filterDate}
+      onChange={(e) => setFilterDate(e.target.value)}
+      />
+
+      <button onClick={() => setFilterDate("")}>
+      전체 조회
+      </button>
+
+      {records.filter((record) =>
+        filterDate === "" || record.date === filterDate
+      ).map((record) => (
         <div key={record.id}>
             <p>
             {record.date} / {record.exercise} /
