@@ -5,6 +5,7 @@ function WorkoutLog() {
   // 운동 기록 상태
   const [records, setRecords] = useState([]);
   const [nextId, setNextId] = useState(1);
+  const [editingId, setEditingId] = useState(null);
 
   // 입력값 상태
   const [date, setDate] = useState("");
@@ -12,7 +13,8 @@ function WorkoutLog() {
   const [sets, setSets] = useState("");
   const [reps, setReps] = useState("");
 
-  // 운동 기록 등록
+  
+  // 운동 기록 등록 및 수정
   const addRecord = (e) => {
     e.preventDefault();
 
@@ -20,26 +22,55 @@ function WorkoutLog() {
       return;
     }
 
-    const newRecord = {
-      id: nextId,
-      date: date,
-      exercise: exercise,
-      sets: Number(sets),
-      reps: Number(reps),
-    };
+    if (editingId === null) {
+      // 새로운 운동 기록 등록
+      const newRecord = {
+        id: nextId,
+        date: date,
+        exercise: exercise,
+        sets: Number(sets),
+        reps: Number(reps),
+      };
 
-    setRecords(prev => [...prev, newRecord]);
-    setNextId(nextId + 1);
+      setRecords(prev => [...prev, newRecord]);
+      setNextId(nextId + 1);
+
+    } else {
+      // 기존 운동 기록 수정
+      setRecords(records.map((record) => {
+        if (record.id === editingId) {
+          return {
+            id: editingId,
+            date: date,
+            exercise: exercise,
+            sets: Number(sets),
+            reps: Number(reps),
+          };
+        }
+
+        return record;
+      }));
+    }
 
     // 입력값 초기화
+    setEditingId(null);
     setDate("");
     setExercise("");
     setSets("");
     setReps("");
   };
+
   // 운동 기록 삭제
   const deleteRecord = (id) => {
     setRecords(records.filter((record) => record.id !== id));
+  };
+  // 운동 기록 수정
+  const editRecord = (record) => {
+    setEditingId(record.id);
+    setDate(record.date);
+    setExercise(record.exercise);
+    setSets(record.sets);
+    setReps(record.reps);
   };
 
   return (
@@ -81,7 +112,9 @@ function WorkoutLog() {
           required
         />
 
-        <button type="submit">등록</button>
+        <button type="submit">
+        {editingId === null ? "등록" : "수정 저장"}
+        </button>
       </form>
 
       <h3>운동 기록 목록</h3>
@@ -92,6 +125,10 @@ function WorkoutLog() {
             {record.date} / {record.exercise} /
             {record.sets}세트 / {record.reps}회
             </p>
+
+            <button onClick={() => editRecord(record)}>
+             수정
+            </button>
 
             <button onClick={() => deleteRecord(record.id)}>
             삭제
