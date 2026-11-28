@@ -37,6 +37,10 @@ function WorkoutLog() {
     setSets("");
     setReps("");
   };
+  // 운동 기록 삭제
+  const deleteRecord = (id) => {
+    setRecords(records.filter((record) => record.id !== id));
+  };
 
   return (
     <div>
@@ -84,10 +88,14 @@ function WorkoutLog() {
 
       {records.map((record) => (
         <div key={record.id}>
-          <p>
+            <p>
             {record.date} / {record.exercise} /
             {record.sets}세트 / {record.reps}회
-          </p>
+            </p>
+
+            <button onClick={() => deleteRecord(record.id)}>
+            삭제
+            </button>
         </div>
       ))}
     </div>
