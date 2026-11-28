@@ -1,10 +1,27 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 function WorkoutLog() {
-  // 운동 기록 상태
-  const [records, setRecords] = useState([]);
-  const [nextId, setNextId] = useState(1);
+   // 운동 기록 상태
+  const [records, setRecords] = useState(() => {
+        const savedRecords = localStorage.getItem("workoutRecords");
+
+        if (savedRecords) {
+            return JSON.parse(savedRecords);
+        }
+
+        return [];
+  });
+  // 저장된 ID 불러오기
+  const [nextId, setNextId] = useState(() => {
+    const savedId = localStorage.getItem("workoutNextId");
+
+    if (savedId) {
+        return Number(savedId);
+    }
+
+    return 1;
+  });
   const [editingId, setEditingId] = useState(null);
 
   // 입력값 상태
@@ -12,7 +29,15 @@ function WorkoutLog() {
   const [exercise, setExercise] = useState("");
   const [sets, setSets] = useState("");
   const [reps, setReps] = useState("");
+  // 운동 기록 저장
+  useEffect(() => {
+    localStorage.setItem("workoutRecords", JSON.stringify(records));
+  }, [records]);
 
+  // 다음 기록 ID 저장
+  useEffect(() => {
+    localStorage.setItem("workoutNextId", nextId);
+  }, [nextId]);
   
   // 운동 기록 등록 및 수정
   const addRecord = (e) => {
