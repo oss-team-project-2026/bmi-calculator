@@ -1,5 +1,5 @@
-
 import { useState, useEffect } from "react";
+import "./WorkoutLog.css";
 
 function WorkoutLog() {
    // 운동 기록 상태
@@ -101,7 +101,7 @@ function WorkoutLog() {
   };
 
   return (
-    <div>
+    <div className="workout-log">
       <h2>운동 기록</h2>
 
       <form onSubmit={addRecord}>
@@ -146,21 +146,22 @@ function WorkoutLog() {
 
       <h3>운동 기록 목록</h3>
 
-      <label>날짜별 조회</label>
-      <input
-      type="date"
-      value={filterDate}
-      onChange={(e) => setFilterDate(e.target.value)}
-      />
+      <div className="workout-filter">
+        <label>날짜별 조회</label>
+        <input
+        type="date"
+        value={filterDate}
+        onChange={(e) => setFilterDate(e.target.value)}
+        />
 
-      <button onClick={() => setFilterDate("")}>
-      전체 조회
-      </button>
-
+        <button onClick={() => setFilterDate("")}>
+        전체 조회
+        </button>
+      </div>
       {records.filter((record) =>
         filterDate === "" || record.date === filterDate
       ).map((record) => (
-        <div key={record.id}>
+        <div key={record.id} className="workout-record">
             <p>
             {record.date} / {record.exercise} /
             {record.sets}세트 / {record.reps}회
@@ -170,7 +171,7 @@ function WorkoutLog() {
              수정
             </button>
 
-            <button onClick={() => deleteRecord(record.id)}>
+            <button className="delete-btn" onClick={() => deleteRecord(record.id)}>
             삭제
             </button>
         </div>
