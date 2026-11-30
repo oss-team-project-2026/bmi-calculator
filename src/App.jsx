@@ -1,3 +1,4 @@
+import WorkoutLog from "./components/WorkoutLog";
 import { useEffect, useState, useRef } from "react";
 import GenderSelector from "./components/GenderSelector";
 import Counter from "./components/Counter";
@@ -181,7 +182,7 @@ const App = () => {
                   />
                 </div>
 
-                <div className="flex flex-col sm-flex-row gap-6">
+                <div className="flex flex-col sm:flex-row gap-6">
                   <Counter
                     label="Weight (kg)"
                     value={weight}
@@ -217,6 +218,7 @@ const App = () => {
             <div className="space-y-6">
               <BMIResult bmi={bmi} category={category} />
               <History history={history} onDelete={clearHistory} />
+              <WorkoutLog />
             </div>
           </div>
         ) : (

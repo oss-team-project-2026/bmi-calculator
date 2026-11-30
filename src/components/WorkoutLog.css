@@ -1,0 +1,76 @@
+
+/* 운동 기록 전체 영역 */
+.workout-log {
+  background-color: white;
+  margin-top: 30px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+/* 제목 */
+.workout-log h2 {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.workout-log h3 {
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 20px;
+  margin-bottom: 15px;
+}
+
+/* 입력 폼 */
+.workout-log form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 입력창 */
+.workout-log input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+/* 버튼 */
+.workout-log button {
+  background-color: #e50158;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* 날짜별 조회 */
+.workout-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* 운동 기록 목록 */
+.workout-record {
+  padding: 15px;
+  margin-bottom: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+.workout-record p {
+  margin-bottom: 10px;
+}
+
+.workout-record button {
+  margin-right: 10px;
+}
+
+/* 삭제 버튼 */
+.workout-record .delete-btn {
+  background-color: #dc2626;
+}
