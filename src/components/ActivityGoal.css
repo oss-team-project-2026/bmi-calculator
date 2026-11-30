@@ -1,0 +1,125 @@
+
+.activity-goal {
+  background-color: white;
+  color: #333333;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #dddddd;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+.activity-goal h2 {
+  color: #333333;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.activity-goal h3 {
+  color: #333333;
+  font-size: 18px;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+.activity-goal form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.activity-goal label {
+  color: #333333;
+  font-weight: 500;
+}
+
+.activity-goal input {
+  background-color: white;
+  color: #333333;
+  padding: 8px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+}
+
+.activity-goal button {
+  background-color: #e50158;
+  color: white;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.activity-goal button:hover {
+  background-color: #d10151;
+}
+
+.activity-dashboard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.record-ring,
+.set-ring,
+.rep-ring,
+.ring-center {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.record-ring {
+  width: 210px;
+  height: 210px;
+}
+
+.set-ring {
+  width: 170px;
+  height: 170px;
+  border: 5px solid white;
+}
+
+.rep-ring {
+  width: 125px;
+  height: 125px;
+  border: 5px solid white;
+}
+
+.ring-center {
+  width: 80px;
+  height: 80px;
+  background-color: white;
+}
+
+.activity-info p {
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.activity-badges {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  gap: 10px;
+}
+
+.activity-badges div {
+  flex: 1;
+  background-color: #f9fafb;
+  color: #333333;
+  padding: 12px 5px;
+  border: 1px solid #eeeeee;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.activity-badges p {
+  font-size: 32px;
+  margin-bottom: 5px;
+}

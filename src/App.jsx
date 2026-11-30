@@ -1,3 +1,4 @@
+import ActivityGoal from "./components/ActivityGoal";
 import WorkoutLog from "./components/WorkoutLog";
 import { useEffect, useState, useRef } from "react";
 import GenderSelector from "./components/GenderSelector";
@@ -10,6 +11,8 @@ const App = () => {
   // 화면 탭 상태 ("bmi" | "search")
   const [activeTab, setActiveTab] = useState("bmi");
 
+  // 운동 기록 데이터 공유
+  const [workoutRecords, setWorkoutRecords] = useState([]);
   // State data input
   const [name, setName] = useState("");
   const [gender, setGender] = useState("Man");
@@ -218,7 +221,9 @@ const App = () => {
             <div className="space-y-6">
               <BMIResult bmi={bmi} category={category} />
               <History history={history} onDelete={clearHistory} />
-              <WorkoutLog />
+               
+              <ActivityGoal records={workoutRecords} />
+              <WorkoutLog onRecordsChange={setWorkoutRecords} />
             </div>
           </div>
         ) : (
