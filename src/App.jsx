@@ -11,6 +11,8 @@ const App = () => {
   // 화면 탭 상태 ("bmi" | "search")
   const [activeTab, setActiveTab] = useState("bmi");
 
+  // 운동 기록 데이터 공유
+  const [workoutRecords, setWorkoutRecords] = useState([]);
   // State data input
   const [name, setName] = useState("");
   const [gender, setGender] = useState("Man");
@@ -220,8 +222,8 @@ const App = () => {
               <BMIResult bmi={bmi} category={category} />
               <History history={history} onDelete={clearHistory} />
                
-              <ActivityGoal />
-              <WorkoutLog />
+              <ActivityGoal records={workoutRecords} />
+              <WorkoutLog onRecordsChange={setWorkoutRecords} />
             </div>
           </div>
         ) : (
