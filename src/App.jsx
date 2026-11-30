@@ -1,3 +1,4 @@
+import ActivityGoal from "./components/ActivityGoal";
 import WorkoutLog from "./components/WorkoutLog";
 import { useEffect, useState, useRef } from "react";
 import GenderSelector from "./components/GenderSelector";
@@ -218,6 +219,8 @@ const App = () => {
             <div className="space-y-6">
               <BMIResult bmi={bmi} category={category} />
               <History history={history} onDelete={clearHistory} />
+               
+              <ActivityGoal />
               <WorkoutLog />
             </div>
           </div>
