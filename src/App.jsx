@@ -68,29 +68,44 @@ const App = () => {
 
     if (bmiValue < 18.5) {
       bmiCategory = "Underweight";
-    } else if (bmiValue >= 18.6 && bmiValue <= 24.9) {
+    } else if (bmiValue < 25) {
       bmiCategory = "Normal Weight";
-    } else if (bmiValue >= 25 && bmiValue <= 29.9) {
+    } else if (bmiValue < 30) {
       bmiCategory = "Overweight";
-    } else if (bmiValue >= 30) {
+    } else {
       bmiCategory = "Obese";
     }
 
     setBmi(bmiValue);
     setCategory(bmiCategory);
 
+    // 오늘 날짜 (로컬 기준 YYYY-MM-DD)
+    const now = new Date();
+    const createdAt = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(
+      now.getDate()
+    ).padStart(2, "0")}`;
+
     const newHistoryEntry = {
+      id: Date.now(),
       name,
       gender,
+      height: Number(height),
+      weight: Number(weight),
       bmi: bmiValue,
       category: bmiCategory,
+      createdAt,
     };
-    setHistory([newHistoryEntry, ...history]);
+    setHistory((prev) => [newHistoryEntry, ...prev]);
   };
 
-  // Hapus history
+  // 개별 기록 삭제
+  const deleteHistoryItem = (id) => {
+    setHistory((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  // 전체 기록 삭제
   const clearHistory = () => {
-    if (confirm("Sure want to delete all BMI history ?")) {
+    if (confirm("BMI 기록을 모두 삭제할까요?")) {
       setHistory([]);
       localStorage.removeItem("bmiHistory");
     }
@@ -219,8 +234,8 @@ const App = () => {
 
             {/* Kolom Kanan */}
             <div className="space-y-6">
-              <BMIResult bmi={bmi} category={category} />
-              <History history={history} onDelete={clearHistory} />
+              <BMIResult bmi={bmi} category={category} onGoToExercise={() => setActiveTab("search")} />
+              <History history={history} onDeleteItem={deleteHistoryItem} onClearAll={clearHistory} />
                
               <ActivityGoal records={workoutRecords} />
               <WorkoutLog onRecordsChange={setWorkoutRecords} />
