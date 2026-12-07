@@ -201,7 +201,7 @@ const ExerciseSearch = () => {
                 onClick={() => setSelectedBodyPart(part.value)}
                 className={`px-3.5 py-1.5 rounded-full text-sm font-semibold transition ${
                   selectedBodyPart === part.value
-                    ? "bg-[#e50158] text-white"
+                    ? "bg-ink text-white"
                     : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                 }`}
               >
@@ -251,7 +251,7 @@ const ExerciseSearch = () => {
                         {item.name}
                       </h3>
                       <div className="flex flex-wrap gap-1.5 text-xs">
-                        <span className="px-2.5 py-1 rounded-full bg-pink-100 text-pink-700 font-semibold">
+                        <span className="px-2.5 py-1 rounded-full bg-primary-soft text-primary font-semibold">
                           부위: {bodyPartText}
                         </span>
                         {equipmentText && (

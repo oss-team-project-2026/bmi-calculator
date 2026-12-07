@@ -9,11 +9,11 @@ const menus = [
 
 const Navbar = () => {
   return (
-    <header className="sticky top-0 z-40 bg-white border-b border-gray-200">
+    <header className="sticky top-0 z-40 bg-white border-b border-line">
       <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
         {/* 로고: 클릭하면 랜딩(/)으로 이동 */}
-        <Link to="/" className="text-xl font-extrabold text-gray-900">
-          FitUp
+        <Link to="/" className="text-xl font-extrabold text-ink">
+          Fit<span className="text-primary">Up</span>
         </Link>
 
         <nav className="flex gap-1">
@@ -24,7 +24,7 @@ const Navbar = () => {
               to={menu.to}
               className={({ isActive }) =>
                 `px-3 py-1.5 rounded-full text-sm font-semibold transition ${
-                  isActive ? "bg-gray-900 text-white" : "text-gray-500 hover:text-gray-900"
+                  isActive ? "bg-ink text-white" : "text-gray-500 hover:text-ink"
                 }`
               }
             >

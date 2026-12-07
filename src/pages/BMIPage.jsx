@@ -109,7 +109,7 @@ const BMIPage = () => {
   };
 
   return (
-    <div className="bg-gray-100 min-h-screen font-sans p-4 sm:p-6 lg:p-8">
+    <div className="font-sans p-4 sm:p-6 lg:p-8">
       <div className="max-w-6xl mx-auto">
         <header className="text-center mb-6">
           <h1 className="text-4xl font-extrabold text-gray-800">Calculator BMI</h1>
@@ -194,8 +194,8 @@ const BMIPage = () => {
 
               <button
                 onClick={calculateBMI}
-                className="w-full bg-[#e50158] text-white font-bold text-lg py-3 px-6 rounded-lg hover:bg-[#d10151] transition-transform transform hover:scale-105
-                focus:outline-none focus:ring-4 focus:ring-red-300"
+                className="w-full bg-primary text-white font-bold text-lg py-3 px-6 rounded-lg hover:bg-primary-dark transition-transform transform hover:scale-105
+                focus:outline-none focus:ring-4 focus:ring-primary/40"
               >
                 Calculate BMI
               </button>
