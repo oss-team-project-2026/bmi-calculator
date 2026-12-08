@@ -88,7 +88,7 @@ const BMIResult = ({ bmi, category, onGoToExercise }) => {
           <button
             type="button"
             onClick={onGoToExercise}
-            className="px-4 py-2 rounded-lg bg-[#e50158] text-white text-sm font-semibold hover:bg-[#d10151] transition"
+            className="px-4 py-2 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primary-dark transition"
           >
             맞춤 운동 검색하러 가기
           </button>
