@@ -1,5 +1,4 @@
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./ActivityGoal.css";
 
 function ActivityGoal({ records = [] }) {
@@ -21,6 +20,16 @@ function ActivityGoal({ records = [] }) {
   const [setInput, setSetInput] = useState(setGoal);
   const [repInput, setRepInput] = useState(repGoal);
 
+  // 저장된 배지 불러오기
+  const [earnedBadges, setEarnedBadges] = useState(() => {
+    const savedBadges = localStorage.getItem("earnedBadges");
+
+    if (savedBadges) {
+      return JSON.parse(savedBadges);
+    }
+
+    return [];
+  });
   // 오늘 날짜 구하기
   const now = new Date();
 
@@ -59,6 +68,49 @@ function ActivityGoal({ records = [] }) {
   const repProgress = Math.min(
     100, (totalReps / repGoal) * 100
   );
+
+
+  // 배지 획득 조건
+  const firstWorkout = recordCount > 0;
+
+  const goalAchieved =
+    recordProgress >= 100 ||
+    setProgress >= 100 ||
+    repProgress >= 100;
+
+  const perfectDay =
+    recordProgress >= 100 &&
+    setProgress >= 100 &&
+    repProgress >= 100;
+
+  // 배지 획득 및 중복 방지
+  useEffect(() => {
+    const newBadges = [...earnedBadges];
+
+    if (firstWorkout && !newBadges.includes("first")) {
+      newBadges.push("first");
+    }
+
+    if (goalAchieved && !newBadges.includes("goal")) {
+      newBadges.push("goal");
+    }
+
+    if (perfectDay && !newBadges.includes("perfect")) {
+      newBadges.push("perfect");
+    }
+
+    if (newBadges.length !== earnedBadges.length) {
+      setEarnedBadges(newBadges);
+    }
+  }, [firstWorkout, goalAchieved, perfectDay, earnedBadges]);
+
+  // 획득한 배지 저장
+  useEffect(() => {
+    localStorage.setItem(
+      "earnedBadges",
+      JSON.stringify(earnedBadges)
+    );
+  }, [earnedBadges]);
 
   // 운동 목표 저장
   const saveGoal = (e) => {
@@ -186,6 +238,31 @@ function ActivityGoal({ records = [] }) {
               ? "🏆"
               : "🔒"}
           </p>
+          퍼펙트 데이
+        </div>
+      </div>
+
+      {/* 나의 배지 보관함 */}
+      <h3>
+        나의 배지 보관함
+        <span className="float-right text-primary text-sm">
+          {earnedBadges.length} / 3
+        </span>
+      </h3>
+
+      <div className="activity-badges">
+        <div>
+          <p>{earnedBadges.includes("first") ? "🔥" : "🔒"}</p>
+          첫 운동
+        </div>
+
+        <div>
+          <p>{earnedBadges.includes("goal") ? "🏅" : "🔒"}</p>
+          목표 달성
+        </div>
+
+        <div>
+          <p>{earnedBadges.includes("perfect") ? "🏆" : "🔒"}</p>
           퍼펙트 데이
         </div>
       </div>
