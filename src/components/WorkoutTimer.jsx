@@ -1,139 +1,253 @@
+
 import { useState, useEffect } from "react";
 
 function WorkoutTimer() {
-  // 휴식 시간 상태
-  const [duration, setDuration] = useState(60);
-  const [seconds, setSeconds] = useState(60);
-  const [running, setRunning] = useState(false);
+  // 목표 세트 및 완료 세트
+  const [totalSets, setTotalSets] = useState(3);
+  const [completedSets, setCompletedSets] = useState(0);
 
-  // 타이머 실행 및 정지
+  // 휴식 시간 및 남은 시간
+  const [duration, setDuration] = useState(60);
+  const [seconds, setSeconds] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  // 현재 운동 상태
+  const resting = seconds > 0;
+  const running = resting && !paused;
+  const finished = completedSets === totalSets;
+
+  // 휴식 타이머 실행
   useEffect(() => {
-    if (!running || seconds <= 0) {
+    if (!running) {
       return;
     }
 
     const timer = setInterval(() => {
-      setSeconds((prev) => Math.max(0, prev - 1));
+      setSeconds(prev => Math.max(0, prev - 1));
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [running, seconds]);
+  }, [running]);
 
-  // 타이머 종료 처리
-  useEffect(() => {
-    if (seconds === 0) {
-      setRunning(false);
+  // 세트 완료
+  const completeSet = () => {
+    const next = completedSets + 1;
+
+    setCompletedSets(next);
+    setPaused(false);
+
+    // 마지막 세트가 아니면 자동 휴식
+    if (next < totalSets) {
+      setSeconds(duration);
+    } else {
+      setSeconds(0);
     }
-  }, [seconds]);
-
-  // 휴식 시간 선택
-  const selectTime = (time) => {
-    setRunning(false);
-    setDuration(time);
-    setSeconds(time);
   };
 
-  // 타이머 초기화
+  // 휴식 건너뛰기
+  const skipRest = () => {
+    setSeconds(0);
+    setPaused(false);
+  };
+
+  // 전체 운동 초기화
   const resetTimer = () => {
-    setRunning(false);
-    setSeconds(duration);
+    setCompletedSets(0);
+    setSeconds(0);
+    setPaused(false);
   };
 
-  // 남은 시간 비율 계산
-  const progress = (seconds / duration) * 100;
+  // 타이머에 표시할 시간
+  const displaySeconds = finished
+    ? 0
+    : resting
+      ? seconds
+      : duration;
 
   // 분과 초 계산
-  const minutes = Math.floor(seconds / 60);
-  const remainingSeconds = seconds % 60;
+  const minutes = Math.floor(displaySeconds / 60);
+  const remainingSeconds = displaySeconds % 60;
+
+  // 휴식 시간 진행률
+  const progress = (displaySeconds / duration) * 100;
 
   return (
-    <div className="bg-white border border-[#E8EAEE] rounded-[14px] p-5 text-[#111318]">
-      {/* 제목 */}
-      <h2 className="text-base font-bold">운동 휴식 타이머</h2>
+    <div className="bg-white border border-line rounded-[14px] p-5 text-ink">
 
-      <p className="text-[13px] text-[#8A8F9A] mt-1 mb-5">
-        다음 세트를 준비하세요.
+      <h2 className="text-lg font-bold">
+        운동 세트 타이머
+      </h2>
+
+      <p className="text-sm text-gray-500 mt-1 mb-5">
+        세트별 운동 및 휴식 관리
       </p>
+
+      {/* 운동 설정 */}
+      <div className="grid grid-cols-2 gap-3 mb-5">
+
+        <div>
+          <label className="block text-xs font-semibold text-gray-500 mb-2">
+            목표 세트 수
+          </label>
+
+          <select
+            value={totalSets}
+            disabled={completedSets > 0}
+            onChange={e => setTotalSets(Number(e.target.value))}
+            className="w-full h-10 border border-line rounded-[10px] px-3 bg-surface disabled:opacity-60"
+          >
+            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(set => (
+              <option key={set} value={set}>
+                {set}세트
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold text-gray-500 mb-2">
+            세트 간 휴식
+          </label>
+
+          <select
+            value={duration}
+            disabled={resting}
+            onChange={e => setDuration(Number(e.target.value))}
+            className="w-full h-10 border border-line rounded-[10px] px-3 bg-surface disabled:opacity-60"
+          >
+            {[30, 60, 90, 120].map(time => (
+              <option key={time} value={time}>
+                {time}초
+              </option>
+            ))}
+          </select>
+        </div>
+
+      </div>
+
+      {/* 세트 진행 현황 */}
+      <div className="flex justify-between items-center mb-2">
+        <p className="text-sm font-bold">
+          세트 진행 현황
+        </p>
+
+        <p className="text-primary font-extrabold">
+          {completedSets} / {totalSets}
+        </p>
+      </div>
+
+      {/* 세트 진행률 표시 */}
+      <div className="flex gap-1 mb-6">
+        {Array.from({ length: totalSets }).map((_, index) => (
+          <div
+            key={index}
+            className={`flex-1 h-2 rounded-full ${
+              index < completedSets
+                ? "bg-primary"
+                : "bg-line"
+            }`}
+          />
+        ))}
+      </div>
 
       {/* 원형 타이머 */}
       <div
-        className="w-40 h-40 sm:w-52 sm:h-52 rounded-full mx-auto flex items-center justify-center mb-6"
+        className="w-40 h-40 sm:w-52 sm:h-52 mx-auto rounded-full flex items-center justify-center mb-6"
         style={{
           background: `conic-gradient(
             #FF5A36 ${progress}%,
             #F4F5F7 0
-          )`,
+          )`
         }}
       >
-        <div className="w-36 h-36 sm:w-48 sm:h-48 bg-white rounded-full flex flex-col items-center justify-center">
-          <p className="text-4xl font-extrabold tabular-nums tracking-tight text-[#111318]">
-            {String(minutes).padStart(2, "0")}:
-            {String(remainingSeconds).padStart(2, "0")}
+
+        <div className="w-36 h-36 sm:w-48 sm:h-48 rounded-full bg-white flex flex-col items-center justify-center">
+
+          <p className="text-xs font-bold text-gray-500">
+            {finished
+              ? "WORKOUT COMPLETE"
+              : resting
+                ? "REST TIME"
+                : `SET ${completedSets + 1} / ${totalSets}`}
           </p>
 
-          <p className="text-xs font-semibold text-[#8A8F9A] mt-2">
-            {seconds === 0 ? "휴식 완료" : running ? "휴식 중" : "대기 중"}
+          <p className="text-4xl font-extrabold tabular-nums mt-2">
+            {finished
+              ? "✓"
+              : `${String(minutes).padStart(2, "0")}:${String(remainingSeconds).padStart(2, "0")}`}
           </p>
+
+          <p className="text-xs text-gray-500 mt-2">
+            {finished
+              ? "운동 완료"
+              : resting
+                ? paused
+                  ? "일시정지"
+                  : "휴식 중"
+                : "운동 진행 중"}
+          </p>
+
         </div>
       </div>
 
-      {/* 휴식 시간 선택 */}
-      <p className="text-[11px] font-semibold tracking-wide text-[#8A8F9A] mb-2">
-        REST TIME
-      </p>
+      {/* 세트 완료 버튼 */}
+      {!resting && !finished && (
+        <button
+          type="button"
+          onClick={completeSet}
+          className="w-full h-11 bg-primary hover:bg-primary-dark text-ink rounded-[10px] text-sm font-bold"
+        >
+          {completedSets + 1}세트 완료
+        </button>
+      )}
 
-      <div className="grid grid-cols-3 gap-2 mb-4">
-        {[30, 60, 90].map((time) => (
+      {/* 휴식 중 버튼 */}
+      {resting && (
+        <div className="grid grid-cols-2 gap-2">
+
           <button
-            key={time}
             type="button"
-            onClick={() => selectTime(time)}
-            className={`h-9 rounded-full text-sm font-semibold border ${
-              duration === time
-                ? "bg-[#111318] text-white border-[#111318]"
-                : "bg-white text-gray-600 border-[#E8EAEE]"
-            }`}
+            onClick={() => setPaused(!paused)}
+            className="bg-ink text-white h-11 rounded-[10px] text-sm font-bold"
           >
-            {time}초
+            {paused ? "휴식 재개" : "일시정지"}
           </button>
-        ))}
-      </div>
 
-      {/* 시작 버튼 */}
+          <button
+            type="button"
+            onClick={skipRest}
+            className="border border-line h-11 rounded-[10px] text-sm font-bold"
+          >
+            휴식 건너뛰기
+          </button>
+
+        </div>
+      )}
+
+      {/* 전체 운동 완료 */}
+      {finished && (
+        <div className="bg-primary-soft p-4 rounded-[10px] text-center">
+          <p className="text-3xl">🏆</p>
+
+          <p className="font-bold mt-2">
+            모든 세트를 완료했습니다!
+          </p>
+
+          <p className="text-sm text-gray-500 mt-1">
+            총 {completedSets}세트 운동 완료
+          </p>
+        </div>
+      )}
+
+      {/* 초기화 */}
       <button
         type="button"
-        onClick={() => setRunning(true)}
-        disabled={running || seconds === 0}
-        className="w-full h-11 bg-[#FF5A36] hover:bg-[#EC4520] text-white rounded-[10px] text-sm font-bold disabled:opacity-50 transition"
+        onClick={resetTimer}
+        className="w-full h-10 mt-2 border border-line rounded-[10px] text-sm font-semibold hover:bg-surface"
       >
-        타이머 시작
+        운동 초기화
       </button>
 
-      {/* 정지 및 초기화 버튼 */}
-      <div className="grid grid-cols-2 gap-2 mt-2">
-        <button
-          type="button"
-          onClick={() => setRunning(false)}
-          className="h-10 border border-[#E8EAEE] bg-white text-[#111318] rounded-[10px] text-sm font-bold hover:bg-[#F4F5F7]"
-        >
-          일시정지
-        </button>
-
-        <button
-          type="button"
-          onClick={resetTimer}
-          className="h-10 border border-[#E8EAEE] bg-white text-[#111318] rounded-[10px] text-sm font-bold hover:bg-[#F4F5F7]"
-        >
-          초기화
-        </button>
-      </div>
-
-      {/* 휴식 완료 메시지 */}
-      {seconds === 0 && (
-        <p className="mt-4 p-3 rounded-[10px] bg-[#FFF0EB] text-[#111318] text-center text-sm font-bold">
-          휴식 완료! 다음 세트를 시작하세요.
-        </p>
-      )}
     </div>
   );
 }
