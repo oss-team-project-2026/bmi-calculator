@@ -1,18 +1,35 @@
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./ActivityGoal.css";
 
 function ActivityGoal({ records = [] }) {
   // 운동 목표
-  const [recordGoal, setRecordGoal] = useState(3);
-  const [setGoal, setSetGoal] = useState(10);
-  const [repGoal, setRepGoal] = useState(100);
+  const [recordGoal, setRecordGoal] = useState(() => {
+    return Number(localStorage.getItem("recordGoal")) || 3;
+  });
+
+  const [setGoal, setSetGoal] = useState(() => {
+    return Number(localStorage.getItem("setGoal")) || 10;
+  });
+
+  const [repGoal, setRepGoal] = useState(() => {
+    return Number(localStorage.getItem("repGoal")) || 100;
+  });
 
   // 목표 입력값
-  const [recordInput, setRecordInput] = useState(3);
-  const [setInput, setSetInput] = useState(10);
-  const [repInput, setRepInput] = useState(100);
+  const [recordInput, setRecordInput] = useState(recordGoal);
+  const [setInput, setSetInput] = useState(setGoal);
+  const [repInput, setRepInput] = useState(repGoal);
 
+  // 저장된 배지 불러오기
+  const [earnedBadges, setEarnedBadges] = useState(() => {
+    const savedBadges = localStorage.getItem("earnedBadges");
+
+    if (savedBadges) {
+      return JSON.parse(savedBadges);
+    }
+
+    return [];
+  });
   // 오늘 날짜 구하기
   const now = new Date();
 
@@ -52,6 +69,49 @@ function ActivityGoal({ records = [] }) {
     100, (totalReps / repGoal) * 100
   );
 
+
+  // 배지 획득 조건
+  const firstWorkout = recordCount > 0;
+
+  const goalAchieved =
+    recordProgress >= 100 ||
+    setProgress >= 100 ||
+    repProgress >= 100;
+
+  const perfectDay =
+    recordProgress >= 100 &&
+    setProgress >= 100 &&
+    repProgress >= 100;
+
+  // 배지 획득 및 중복 방지
+  useEffect(() => {
+    const newBadges = [...earnedBadges];
+
+    if (firstWorkout && !newBadges.includes("first")) {
+      newBadges.push("first");
+    }
+
+    if (goalAchieved && !newBadges.includes("goal")) {
+      newBadges.push("goal");
+    }
+
+    if (perfectDay && !newBadges.includes("perfect")) {
+      newBadges.push("perfect");
+    }
+
+    if (newBadges.length !== earnedBadges.length) {
+      setEarnedBadges(newBadges);
+    }
+  }, [firstWorkout, goalAchieved, perfectDay, earnedBadges]);
+
+  // 획득한 배지 저장
+  useEffect(() => {
+    localStorage.setItem(
+      "earnedBadges",
+      JSON.stringify(earnedBadges)
+    );
+  }, [earnedBadges]);
+
   // 운동 목표 저장
   const saveGoal = (e) => {
     e.preventDefault();
@@ -59,6 +119,11 @@ function ActivityGoal({ records = [] }) {
     setRecordGoal(Number(recordInput));
     setSetGoal(Number(setInput));
     setRepGoal(Number(repInput));
+
+    // 운동 목표 localStorage 저장
+    localStorage.setItem("recordGoal", recordInput);
+    localStorage.setItem("setGoal", setInput);
+    localStorage.setItem("repGoal", repInput);
   };
 
   return (
@@ -173,6 +238,31 @@ function ActivityGoal({ records = [] }) {
               ? "🏆"
               : "🔒"}
           </p>
+          퍼펙트 데이
+        </div>
+      </div>
+
+      {/* 나의 배지 보관함 */}
+      <h3>
+        나의 배지 보관함
+        <span className="float-right text-primary text-sm">
+          {earnedBadges.length} / 3
+        </span>
+      </h3>
+
+      <div className="activity-badges">
+        <div>
+          <p>{earnedBadges.includes("first") ? "🔥" : "🔒"}</p>
+          첫 운동
+        </div>
+
+        <div>
+          <p>{earnedBadges.includes("goal") ? "🏅" : "🔒"}</p>
+          목표 달성
+        </div>
+
+        <div>
+          <p>{earnedBadges.includes("perfect") ? "🏆" : "🔒"}</p>
           퍼펙트 데이
         </div>
       </div>
