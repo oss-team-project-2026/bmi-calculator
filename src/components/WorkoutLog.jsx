@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import "./WorkoutLog.css";
 
-function WorkoutLog({ onRecordsChange }) {
+function WorkoutLog({ onRecordsChange, selectedExercise = "" }) {
    // 운동 기록 상태
   const [records, setRecords] = useState(() => {
         const savedRecords = localStorage.getItem("workoutRecords");
@@ -23,10 +23,20 @@ function WorkoutLog({ onRecordsChange }) {
     return 1;
   });
   const [editingId, setEditingId] = useState(null);
+  
+  // 오늘 날짜 구하기
+  const getToday = () => {
+    const now = new Date();
 
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+  };
   // 입력값 상태
-  const [date, setDate] = useState("");
-  const [exercise, setExercise] = useState("");
+  const [date, setDate] = useState(getToday);
+  const [exercise, setExercise] = useState(selectedExercise);
   const [sets, setSets] = useState("");
   const [reps, setReps] = useState("");
   // 조회할 날짜 상태
@@ -82,7 +92,7 @@ function WorkoutLog({ onRecordsChange }) {
 
     // 입력값 초기화
     setEditingId(null);
-    setDate("");
+    setDate(getToday());
     setExercise("");
     setSets("");
     setReps("");
