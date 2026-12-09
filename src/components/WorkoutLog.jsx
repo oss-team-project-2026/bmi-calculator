@@ -39,6 +39,7 @@ function WorkoutLog({ onRecordsChange, selectedExercise = "" }) {
   const [exercise, setExercise] = useState(selectedExercise);
   const [sets, setSets] = useState("");
   const [reps, setReps] = useState("");
+  const [weight, setWeight] = useState("");
   // 조회할 날짜 상태
   const [filterDate, setFilterDate] = useState("");
   // 운동 기록 저장 및 전달
@@ -68,6 +69,7 @@ function WorkoutLog({ onRecordsChange, selectedExercise = "" }) {
         exercise: exercise,
         sets: Number(sets),
         reps: Number(reps),
+        weight: weight === "" ? null : Number(weight),
       };
 
       setRecords(prev => [...prev, newRecord]);
@@ -83,6 +85,7 @@ function WorkoutLog({ onRecordsChange, selectedExercise = "" }) {
             exercise: exercise,
             sets: Number(sets),
             reps: Number(reps),
+            weight: weight === "" ? null : Number(weight),
           };
         }
 
@@ -96,12 +99,14 @@ function WorkoutLog({ onRecordsChange, selectedExercise = "" }) {
     setExercise("");
     setSets("");
     setReps("");
+    setWeight("");
   };
 
   // 운동 기록 삭제
   const deleteRecord = (id) => {
     setRecords(records.filter((record) => record.id !== id));
   };
+
   // 운동 기록 수정
   const editRecord = (record) => {
     setEditingId(record.id);
@@ -109,6 +114,7 @@ function WorkoutLog({ onRecordsChange, selectedExercise = "" }) {
     setExercise(record.exercise);
     setSets(record.sets);
     setReps(record.reps);
+    setWeight(record.weight ?? "");
   };
 
   return (
@@ -130,6 +136,16 @@ function WorkoutLog({ onRecordsChange, selectedExercise = "" }) {
           value={exercise}
           onChange={(e) => setExercise(e.target.value)}
           required
+        />
+
+        <label>운동 무게 (kg)</label>
+        <input
+          type="number"
+          value={weight}
+          min="0"
+          step="any"
+          placeholder="선택 입력"
+          onChange={(e) => setWeight(e.target.value)}
         />
 
         <label>세트 수</label>
@@ -173,10 +189,11 @@ function WorkoutLog({ onRecordsChange, selectedExercise = "" }) {
         filterDate === "" || record.date === filterDate
       ).map((record) => (
         <div key={record.id} className="workout-record">
-            <p>
-            {record.date} / {record.exercise} /
-            {record.sets}세트 / {record.reps}회
-            </p>
+           <p>
+             {record.date} / {record.exercise} /
+             {record.weight != null && ` ${record.weight}kg / `}
+             {record.sets}세트 / {record.reps}회
+           </p>
 
             <button onClick={() => editRecord(record)}>
              수정
