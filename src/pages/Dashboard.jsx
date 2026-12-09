@@ -39,17 +39,27 @@ const Dashboard = () => {
           </p>
         </div>
 
-        {/* 활동 링 및 타이머 */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
-          <ActivityGoal />
-          <WorkoutTimer />
-        </div>
+        
+        {/* 대시보드 레이아웃 */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
 
-        {/* 운동 기록 */}
-        <div id="workout-log" className="mt-4 scroll-mt-20">
-          <WorkoutLog selectedExercise={selectedExercise} />
-        </div>
+          {/* 왼쪽: 활동 링 및 운동 목표 */}
+          <div className="min-w-0">
+            <ActivityGoal />
+          </div>
 
+          {/* 오른쪽: 타이머 및 운동 기록 */}
+          <div className="min-w-0 space-y-5">
+
+            {/* 운동 세트 타이머 */}
+            <WorkoutTimer />
+
+            {/* 운동 기록 */}
+            <div id="workout-log" className="scroll-mt-20">
+              <WorkoutLog selectedExercise={selectedExercise} />
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

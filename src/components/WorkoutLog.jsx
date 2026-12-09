@@ -1,3 +1,4 @@
+import { Dumbbell, Pencil, Trash2, Plus,} from "lucide-react";
 import { useState, useEffect } from "react";
 import "./WorkoutLog.css";
 
@@ -116,95 +117,221 @@ function WorkoutLog({ selectedExercise = "" }) {
     setWeight(record.weight ?? "");
   };
 
+  
   return (
     <div className="workout-log">
-      <h2>운동 기록</h2>
+      <h2>
+        {editingId === null ? "운동 기록" : "운동 기록 수정"}
+      </h2>
 
+      <p className="workout-description">
+        오늘의 운동을 기록하고 관리하세요.
+      </p>
+
+      {/* 운동 기록 입력창 */}
       <form onSubmit={addRecord}>
-        <label>운동 날짜</label>
-        <input
-          type="date"
-          value={date}
-          onChange={(e) => setDate(e.target.value)}
-          required
-        />
 
-        <label>운동 이름</label>
-        <input
-          type="text"
-          value={exercise}
-          onChange={(e) => setExercise(e.target.value)}
-          required
-        />
+        <div className="workout-form-top">
 
-        <label>운동 무게 (kg)</label>
-        <input
-          type="number"
-          value={weight}
-          min="0"
-          step="any"
-          placeholder="선택 입력"
-          onChange={(e) => setWeight(e.target.value)}
-        />
+          <div className="workout-field">
+            <label htmlFor="workout-date">운동 날짜</label>
+            <input
+              id="workout-date"
+              type="date"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              required
+            />
+          </div>
 
-        <label>세트 수</label>
-        <input
-          type="number"
-          value={sets}
-          min="1"
-          onChange={(e) => setSets(e.target.value)}
-          required
-        />
+          <div className="workout-field">
+            <label htmlFor="workout-exercise">운동 이름</label>
+            <input
+              id="workout-exercise"
+              type="text"
+              value={exercise}
+              placeholder="예: 벤치프레스"
+              onChange={(e) => setExercise(e.target.value)}
+              required
+            />
+          </div>
 
-        <label>반복 횟수</label>
-        <input
-          type="number"
-          value={reps}
-          min="1"
-          onChange={(e) => setReps(e.target.value)}
-          required
-        />
+        </div>
 
-        <button type="submit">
-        {editingId === null ? "등록" : "수정 저장"}
+        <div className="workout-form-bottom">
+
+          <div className="workout-field">
+            <label htmlFor="workout-weight">무게 (kg)</label>
+            <input
+              id="workout-weight"
+              type="number"
+              value={weight}
+              min="0"
+              step="any"
+              placeholder="선택 입력"
+              onChange={(e) => setWeight(e.target.value)}
+            />
+          </div>
+
+          <div className="workout-field">
+            <label htmlFor="workout-sets">세트 수</label>
+            <input
+              id="workout-sets"
+              type="number"
+              value={sets}
+              min="1"
+              placeholder="3"
+              onChange={(e) => setSets(e.target.value)}
+              required
+            />
+          </div>
+
+          <div className="workout-field">
+            <label htmlFor="workout-reps">세트당 반복</label>
+            <input
+              id="workout-reps"
+              type="number"
+              value={reps}
+              min="1"
+              placeholder="10"
+              onChange={(e) => setReps(e.target.value)}
+              required
+            />
+          </div>
+
+        </div>
+
+        <button type="submit" className="workout-submit">
+          {editingId === null ? (
+            <Plus size={18} />
+          ) : (
+            <Pencil size={16} />
+          )}
+
+          {editingId === null
+            ? "운동 기록 등록"
+            : "수정 저장"}
         </button>
       </form>
 
-      <h3>운동 기록 목록</h3>
+      {/* 운동 기록 목록 */}
+      <div className="workout-list-heading">
+        <h3>운동 기록 목록</h3>
 
+        <span>총 {records.length}건</span>
+      </div>
+
+      {/* 날짜별 조회 */}
       <div className="workout-filter">
-        <label>날짜별 조회</label>
+        <label htmlFor="workout-filter-date">
+          날짜별 조회
+        </label>
+
         <input
-        type="date"
-        value={filterDate}
-        onChange={(e) => setFilterDate(e.target.value)}
+          id="workout-filter-date"
+          type="date"
+          value={filterDate}
+          onChange={(e) => setFilterDate(e.target.value)}
         />
 
-        <button onClick={() => setFilterDate("")}>
-        전체 조회
+        <button
+          type="button"
+          onClick={() => setFilterDate("")}
+        >
+          전체 조회
         </button>
       </div>
-      {records.filter((record) =>
-        filterDate === "" || record.date === filterDate
-      ).map((record) => (
-        <div key={record.id} className="workout-record">
-           <p>
-             {record.date} / {record.exercise} /
-             {record.weight != null && ` ${record.weight}kg / `}
-             {record.sets}세트 / {record.reps}회
-           </p>
 
-            <button onClick={() => editRecord(record)}>
-             수정
-            </button>
+      {/* 운동 기록 카드 */}
+      <div className="workout-record-list">
 
-            <button className="delete-btn" onClick={() => deleteRecord(record.id)}>
-            삭제
-            </button>
-        </div>
-      ))}
+        {records.filter((record) =>
+          filterDate === "" || record.date === filterDate
+        ).map((record) => (
+          <div
+            key={record.id}
+            className="workout-record"
+          >
+
+            <div className="workout-record-header">
+
+              <div className="workout-record-icon">
+                <Dumbbell size={22} />
+              </div>
+
+              <div className="workout-record-info">
+                <h4>{record.exercise}</h4>
+                <span>{record.date}</span>
+              </div>
+
+              <div className="workout-record-actions">
+
+                <button
+                  type="button"
+                  className="edit-btn"
+                  onClick={() => editRecord(record)}
+                  aria-label="운동 기록 수정"
+                  title="수정"
+                >
+                  <Pencil size={16} />
+                </button>
+
+                <button
+                  type="button"
+                  className="delete-btn"
+                  onClick={() => deleteRecord(record.id)}
+                  aria-label="운동 기록 삭제"
+                  title="삭제"
+                >
+                  <Trash2 size={16} />
+                </button>
+
+              </div>
+            </div>
+
+            {/* 운동 기록 상세 정보 */}
+            <div className="workout-record-stats">
+
+              <div className="workout-stat">
+                <span>WEIGHT</span>
+
+                <strong>
+                  {record.weight == null
+                    ? "-"
+                    : record.weight}
+
+                  {record.weight != null && (
+                    <small>kg</small>
+                  )}
+                </strong>
+              </div>
+
+              <div className="workout-stat">
+                <span>SETS</span>
+
+                <strong>
+                  {record.sets}
+                  <small>세트</small>
+                </strong>
+              </div>
+
+              <div className="workout-stat">
+                <span>REPS</span>
+
+                <strong>
+                  {record.reps}
+                  <small>회</small>
+                </strong>
+              </div>
+
+            </div>
+          </div>
+        ))}
+
+      </div>
     </div>
   );
 }
 
 export default WorkoutLog;
+
