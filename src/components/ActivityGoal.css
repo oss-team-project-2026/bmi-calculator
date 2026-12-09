@@ -1,58 +1,61 @@
 
 .activity-goal {
   background-color: white;
-  color: #333333;
+  color: #111318;
   padding: 20px;
-  border-radius: 10px;
-  border: 1px solid #dddddd;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+  border: 1px solid #E8EAEE;
+  border-radius: 14px;
 }
 
 .activity-goal h2 {
-  color: #333333;
-  font-size: 24px;
+  font-size: 18px;
   font-weight: bold;
   margin-bottom: 15px;
 }
 
 .activity-goal h3 {
-  color: #333333;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: bold;
-  margin: 20px 0;
+  margin: 20px 0 12px;
 }
 
 .activity-goal form {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
   gap: 8px;
 }
 
 .activity-goal label {
-  color: #333333;
-  font-weight: 500;
+  color: #4b5563;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .activity-goal input {
-  background-color: white;
-  color: #333333;
-  padding: 8px;
-  border: 1px solid #cccccc;
-  border-radius: 5px;
+  width: 100%;
+  min-width: 0;
+  background-color: #F4F5F7;
+  color: #111318;
+  padding: 8px 12px;
+  border: 1px solid #E8EAEE;
+  border-radius: 10px;
 }
 
 .activity-goal button {
-  background-color: #e50158;
-  color: white;
+  grid-column: span 2;
+  background-color: #FF5A36;
+  color: #111318;
   padding: 10px;
-  margin-top: 8px;
-  border-radius: 5px;
+  margin-top: 5px;
+  border-radius: 10px;
+  font-size: 14px;
   font-weight: bold;
   cursor: pointer;
 }
 
 .activity-goal button:hover {
-  background-color: #d10151;
+  background-color: #EC4520;
 }
 
 .activity-dashboard {
@@ -75,51 +78,53 @@
 }
 
 .record-ring {
-  width: 210px;
-  height: 210px;
+  width: 180px;
+  height: 180px;
 }
 
 .set-ring {
-  width: 170px;
-  height: 170px;
-  border: 5px solid white;
+  width: 144px;
+  height: 144px;
+  border: 4px solid white;
 }
 
 .rep-ring {
-  width: 125px;
-  height: 125px;
-  border: 5px solid white;
+  width: 108px;
+  height: 108px;
+  border: 4px solid white;
 }
 
 .ring-center {
-  width: 80px;
-  height: 80px;
+  width: 72px;
+  height: 72px;
   background-color: white;
 }
 
 .activity-info p {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
+  font-size: 14px;
   font-weight: bold;
+  color: #111318 !important;
 }
 
 .activity-badges {
   display: flex;
   justify-content: space-around;
   text-align: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .activity-badges div {
   flex: 1;
-  background-color: #f9fafb;
-  color: #333333;
+  background-color: #F4F5F7;
+  color: #111318;
   padding: 12px 5px;
-  border: 1px solid #eeeeee;
-  border-radius: 8px;
-  font-size: 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .activity-badges p {
-  font-size: 32px;
+  font-size: 26px;
   margin-bottom: 5px;
 }

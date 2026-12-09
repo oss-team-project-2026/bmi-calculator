@@ -1,76 +1,117 @@
 
-/* 운동 기록 전체 영역 */
 .workout-log {
   background-color: white;
-  margin-top: 30px;
+  color: #111318;
   padding: 20px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  border: 1px solid #E8EAEE;
+  border-radius: 14px;
 }
 
-/* 제목 */
 .workout-log h2 {
-  font-size: 24px;
+  font-size: 18px;
   font-weight: bold;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .workout-log h3 {
-  font-size: 20px;
+  font-size: 16px;
   font-weight: bold;
-  margin-top: 20px;
-  margin-bottom: 15px;
+  margin: 20px 0 12px;
 }
 
-/* 입력 폼 */
 .workout-log form {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
   gap: 10px;
 }
 
-/* 입력창 */
-.workout-log input {
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+.workout-log label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4b5563;
 }
 
-/* 버튼 */
+.workout-log input {
+  width: 100%;
+  min-width: 0;
+  background-color: #F4F5F7;
+  color: #111318;
+  padding: 10px;
+  border: 1px solid #E8EAEE;
+  border-radius: 10px;
+}
+
 .workout-log button {
-  background-color: #e50158;
+  background-color: #111318;
   color: white;
   padding: 10px 15px;
-  border-radius: 5px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: bold;
   cursor: pointer;
 }
 
-/* 날짜별 조회 */
+.workout-log form button {
+  grid-column: 1 / -1;
+  background-color: #FF5A36;
+  color: #111318;
+}
+
+.workout-log form button:hover {
+  background-color: #EC4520;
+}
+
 .workout-filter {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
-/* 운동 기록 목록 */
+.workout-filter input {
+  width: auto;
+  max-width: 100%;
+}
+
 .workout-record {
-  padding: 15px;
+  padding: 14px;
   margin-bottom: 10px;
-  border: 1px solid #ddd;
-  border-radius: 5px;
+  background-color: #F4F5F7;
+  border-radius: 10px;
 }
 
 .workout-record p {
   margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .workout-record button {
-  margin-right: 10px;
+  background-color: white;
+  color: #111318;
+  border: 1px solid #E8EAEE;
+  margin-right: 8px;
 }
 
-/* 삭제 버튼 */
 .workout-record .delete-btn {
-  background-color: #dc2626;
+  background-color: #FEF2F2;
+  color: #DC2626;
+  border: 1px solid #FECACA;
+}
+
+/* 태블릿 및 PC 화면 */
+@media (min-width: 768px) {
+  .workout-log form {
+    grid-template-columns: 90px 1fr 90px 1fr;
+  }
+}
+
+/* 모바일 화면 */
+@media (max-width: 480px) {
+  .workout-log form {
+    grid-template-columns: 1fr;
+  }
 }
