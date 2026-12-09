@@ -27,7 +27,7 @@ const Dashboard = () => {
         </div>
 
         {/* 활동 링 및 타이머 */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
           <ActivityGoal records={workoutRecords} />
           <WorkoutTimer />
         </div>
