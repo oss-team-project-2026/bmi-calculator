@@ -1,11 +1,25 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import ActivityGoal from "../components/ActivityGoal";
 import WorkoutLog from "../components/WorkoutLog";
 import WorkoutTimer from "../components/WorkoutTimer";
 
 const Dashboard = () => {
   const [workoutRecords, setWorkoutRecords] = useState([]);
+
+  // 운동 상세 페이지에서 선택한 운동 이름 전달받기
+  const location = useLocation();
+  const selectedExercise = location.state?.exerciseName || "";
+
+  // 운동 기록 영역으로 자동 이동
+  useEffect(() => {
+    if (location.hash === "#workout-log") {
+      document.getElementById("workout-log")?.scrollIntoView({
+        behavior: "smooth",
+      });
+    }
+  }, [location]);
 
   return (
     <div className="min-h-screen bg-surface text-ink">
@@ -33,8 +47,11 @@ const Dashboard = () => {
         </div>
 
         {/* 운동 기록 */}
-        <div className="mt-4">
-          <WorkoutLog onRecordsChange={setWorkoutRecords} />
+        <div id="workout-log" className="mt-4 scroll-mt-20">
+          <WorkoutLog
+            onRecordsChange={setWorkoutRecords}
+            selectedExercise={selectedExercise}
+          />
         </div>
 
       </div>

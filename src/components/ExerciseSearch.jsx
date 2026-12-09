@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 const API_BASE_URL = "https://oss.exercisedb.dev/api/v1";
 const BODY_PART_FILTERS = [
@@ -266,6 +267,16 @@ const ExerciseSearch = () => {
                         </p>
                       )}
                     </div>
+                    {/* 운동 상세 페이지 연결 */}
+                    {(item.exerciseId || item.id) && (
+                      <Link
+                        to={`/exercises/${encodeURIComponent(item.exerciseId || item.id)}`}
+                        state={{ exercise: item }}
+                        className="w-full border border-line bg-white hover:border-primary hover:text-primary text-center py-2.5 rounded-lg text-sm font-bold transition"
+                      >
+                        운동 상세보기 
+                      </Link>
+                    )}
                   </article>
                 );
               })}

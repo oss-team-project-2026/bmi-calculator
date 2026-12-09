@@ -1,3 +1,4 @@
+import ExerciseDetailPage from "./pages/ExerciseDetailPage";
 import { Routes, Route, Navigate } from "react-router-dom";
 import Layout from "./layouts/Layout";
 import Home from "./pages/Home";
@@ -17,6 +18,8 @@ const App = () => {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/bmi" element={<BMIPage />} />
         <Route path="/exercises" element={<ExercisesPage />} />
+        {/* 운동 상세 페이지 */}
+        <Route path="/exercises/:exerciseId" element={<ExerciseDetailPage />} />
       </Route>
 
       {/* *: 위 Route에 매칭되지 않는 주소는 홈으로 이동 */}
