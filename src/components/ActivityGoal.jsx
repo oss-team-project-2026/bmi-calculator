@@ -4,14 +4,22 @@ import "./ActivityGoal.css";
 
 function ActivityGoal({ records = [] }) {
   // 운동 목표
-  const [recordGoal, setRecordGoal] = useState(3);
-  const [setGoal, setSetGoal] = useState(10);
-  const [repGoal, setRepGoal] = useState(100);
+  const [recordGoal, setRecordGoal] = useState(() => {
+    return Number(localStorage.getItem("recordGoal")) || 3;
+  });
+
+  const [setGoal, setSetGoal] = useState(() => {
+    return Number(localStorage.getItem("setGoal")) || 10;
+  });
+
+  const [repGoal, setRepGoal] = useState(() => {
+    return Number(localStorage.getItem("repGoal")) || 100;
+  });
 
   // 목표 입력값
-  const [recordInput, setRecordInput] = useState(3);
-  const [setInput, setSetInput] = useState(10);
-  const [repInput, setRepInput] = useState(100);
+  const [recordInput, setRecordInput] = useState(recordGoal);
+  const [setInput, setSetInput] = useState(setGoal);
+  const [repInput, setRepInput] = useState(repGoal);
 
   // 오늘 날짜 구하기
   const now = new Date();
@@ -59,6 +67,11 @@ function ActivityGoal({ records = [] }) {
     setRecordGoal(Number(recordInput));
     setSetGoal(Number(setInput));
     setRepGoal(Number(repInput));
+
+    // 운동 목표 localStorage 저장
+    localStorage.setItem("recordGoal", recordInput);
+    localStorage.setItem("setGoal", setInput);
+    localStorage.setItem("repGoal", repInput);
   };
 
   return (
