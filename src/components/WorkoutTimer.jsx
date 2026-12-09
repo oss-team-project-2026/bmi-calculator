@@ -72,7 +72,7 @@ function WorkoutTimer() {
   const progress = (displaySeconds / duration) * 100;
 
   return (
-    <div className="bg-white border border-line rounded-[14px] p-5 text-ink">
+    <div className="bg-white border border-line rounded-[14px] p-5 text-ink lg:flex lg:flex-col">
 
       <h2 className="text-lg font-bold">
         운동 세트 타이머
@@ -190,63 +190,68 @@ function WorkoutTimer() {
         </div>
       </div>
 
-      {/* 세트 완료 버튼 */}
-      {!resting && !finished && (
+      {/* PC 화면에서 버튼 하단 정렬 */}
+      <div className="lg:mt-auto">
+
+        {/* 세트 완료 버튼 */}
+        {!resting && !finished && (
+          <button
+            type="button"
+            onClick={completeSet}
+            className="w-full h-11 bg-primary hover:bg-primary-dark text-ink rounded-[10px] text-sm font-bold"
+          >
+            {completedSets + 1}세트 완료
+          </button>
+        )}
+
+        {/* 휴식 중 버튼 */}
+        {resting && (
+          <div className="grid grid-cols-2 gap-2">
+
+            <button
+              type="button"
+              onClick={() => setPaused(!paused)}
+              className="bg-ink text-white h-11 rounded-[10px] text-sm font-bold"
+            >
+              {paused ? "휴식 재개" : "일시정지"}
+            </button>
+
+            <button
+              type="button"
+              onClick={skipRest}
+              className="border border-line h-11 rounded-[10px] text-sm font-bold"
+            >
+              휴식 건너뛰기
+            </button>
+
+          </div>
+        )}
+
+        {/* 전체 운동 완료 */}
+        {finished && (
+          <div className="bg-primary-soft p-4 rounded-[10px] text-center">
+            <p className="text-3xl">🏆</p>
+
+            <p className="font-bold mt-2">
+              모든 세트를 완료했습니다!
+            </p>
+
+            <p className="text-sm text-gray-500 mt-1">
+              총 {completedSets}세트 운동 완료
+            </p>
+          </div>
+        )}
+
+        {/* 초기화 */}
         <button
           type="button"
-          onClick={completeSet}
-          className="w-full h-11 bg-primary hover:bg-primary-dark text-ink rounded-[10px] text-sm font-bold"
+          onClick={resetTimer}
+          className="w-full h-10 mt-2 border border-line rounded-[10px] text-sm font-semibold hover:bg-surface"
         >
-          {completedSets + 1}세트 완료
+          운동 초기화
         </button>
-      )}
 
-      {/* 휴식 중 버튼 */}
-      {resting && (
-        <div className="grid grid-cols-2 gap-2">
-
-          <button
-            type="button"
-            onClick={() => setPaused(!paused)}
-            className="bg-ink text-white h-11 rounded-[10px] text-sm font-bold"
-          >
-            {paused ? "휴식 재개" : "일시정지"}
-          </button>
-
-          <button
-            type="button"
-            onClick={skipRest}
-            className="border border-line h-11 rounded-[10px] text-sm font-bold"
-          >
-            휴식 건너뛰기
-          </button>
-
-        </div>
-      )}
-
-      {/* 전체 운동 완료 */}
-      {finished && (
-        <div className="bg-primary-soft p-4 rounded-[10px] text-center">
-          <p className="text-3xl">🏆</p>
-
-          <p className="font-bold mt-2">
-            모든 세트를 완료했습니다!
-          </p>
-
-          <p className="text-sm text-gray-500 mt-1">
-            총 {completedSets}세트 운동 완료
-          </p>
-        </div>
-      )}
-
-      {/* 초기화 */}
-      <button
-        type="button"
-        onClick={resetTimer}
-        className="w-full h-10 mt-2 border border-line rounded-[10px] text-sm font-semibold hover:bg-surface"
-      >
-        운동 초기화
-      </button>
+      </div>
 
     </div>
   );
