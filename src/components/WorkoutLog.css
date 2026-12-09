@@ -1,0 +1,319 @@
+
+.workout-log {
+  background-color: white;
+  color: #111318;
+  padding: 20px;
+  border: 1px solid #E8EAEE;
+  border-radius: 14px;
+}
+
+.workout-log h2 {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.workout-description {
+  font-size: 13px;
+  color: #6B7280;
+  margin-bottom: 20px;
+}
+
+/* 운동 기록 입력창 */
+.workout-log form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.workout-form-top {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.workout-form-bottom {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.workout-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.workout-log label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4B5563;
+}
+
+.workout-log input {
+  width: 100%;
+  min-width: 0;
+  background-color: #F4F5F7;
+  color: #111318;
+  padding: 11px 12px;
+  border: 1px solid #E8EAEE;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.workout-log input:focus {
+  outline: none;
+  border-color: #FF5A36;
+  background-color: white;
+}
+
+/* 등록 버튼 */
+.workout-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background-color: #FF5A36;
+  color: #111318;
+  padding: 13px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.workout-submit:hover {
+  background-color: #EC4520;
+}
+
+/* 운동 기록 목록 제목 */
+.workout-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding-top: 20px;
+  margin-bottom: 14px;
+  border-top: 1px solid #E8EAEE;
+}
+
+.workout-list-heading h3 {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.workout-list-heading span {
+  font-size: 12px;
+  color: #6B7280;
+}
+
+/* 날짜별 조회 */
+.workout-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.workout-filter input {
+  width: auto;
+  max-width: 100%;
+}
+
+.workout-filter button {
+  background-color: #111318;
+  color: white;
+  padding: 11px 15px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.workout-filter button:hover {
+  background-color: #303640;
+}
+
+/* 운동 기록 목록 */
+.workout-record-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+/* 운동 기록 목록 스크롤바 */
+.workout-record-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.workout-record-list::-webkit-scrollbar-track {
+  background-color: #F4F5F7;
+  border-radius: 10px;
+}
+
+.workout-record-list::-webkit-scrollbar-thumb {
+  background-color: #CBD0D7;
+  border-radius: 10px;
+}
+
+.workout-record-list::-webkit-scrollbar-thumb:hover {
+  background-color: #9CA3AF;
+}
+
+/* 운동 기록 카드 */
+.workout-record {
+  padding: 15px;
+  background-color: white;
+  border: 1px solid #E8EAEE;
+  border-radius: 12px;
+}
+
+.workout-record-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.workout-record-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #FFF0EB;
+  color: #D94A2B;
+  border-radius: 10px;
+}
+
+.workout-record-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.workout-record-info h4 {
+  font-size: 15px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.workout-record-info span {
+  font-size: 12px;
+  color: #6B7280;
+}
+
+/* 수정 및 삭제 버튼 */
+.workout-record-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.workout-record-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.workout-record .edit-btn {
+  background-color: white;
+  color: #4B5563;
+  border: 1px solid #E8EAEE;
+}
+
+.workout-record .edit-btn:hover {
+  background-color: #F4F5F7;
+}
+
+.workout-record .delete-btn {
+  background-color: #FEF2F2;
+  color: #DC2626;
+  border: 1px solid #FECACA;
+}
+
+.workout-record .delete-btn:hover {
+  background-color: #FEE2E2;
+}
+
+/* 운동 기록 상세 정보 */
+.workout-record-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.workout-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #F4F5F7;
+  border-radius: 9px;
+  padding: 12px 4px;
+  gap: 5px;
+}
+
+.workout-stat span {
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 0.8px;
+  color: #6B7280;
+}
+
+.workout-stat strong {
+  font-size: 23px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.workout-stat small {
+  font-size: 11px;
+  font-weight: 500;
+  color: #6B7280;
+  margin-left: 3px;
+}
+
+
+/* 모바일 화면 */
+@media (max-width: 480px) {
+  .workout-log {
+    padding: 16px;
+  }
+
+  .workout-form-top {
+    grid-template-columns: 1fr;
+  }
+
+  .workout-form-bottom {
+    gap: 7px;
+  }
+
+  .workout-log input {
+    font-size: 13px;
+    padding: 10px 8px;
+  }
+
+  .workout-record {
+    padding: 12px;
+  }
+
+  .workout-stat strong {
+    font-size: 19px;
+  }
+
+  .workout-stat small {
+    font-size: 10px;
+  }
+}

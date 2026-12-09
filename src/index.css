@@ -6,7 +6,7 @@
 
 @layer base {
   body {
-    @apply bg-gray-100;
+    @apply bg-surface;
   }
 }
 
@@ -20,14 +20,14 @@ input[type="range"] {
 input[type="range"]::-webkit-slider-runnable-track {
   height: 8px;
   border-radius: 9999px;
-  background: linear-gradient(to right, #d7004a var(--range-progress, 50%), #e5e7eb var(--range-progress, 50%));
+  background: linear-gradient(to right, #FF5A36 var(--range-progress, 50%), #e5e7eb var(--range-progress, 50%));
 }
 
 /* Track (Firefox) */
 input[type="range"]::-moz-range-track {
   height: 8px;
   border-radius: 9999px;
-  background: linear-gradient(to right, #d7004a var(--range-progress, 50%), #e5e7eb var(--range-progress, 50%));
+  background: linear-gradient(to right, #FF5A36 var(--range-progress, 50%), #e5e7eb var(--range-progress, 50%));
 }
 
 /* Thumb */
@@ -36,7 +36,7 @@ input[type="range"]::-webkit-slider-thumb {
   height: 20px;
   width: 20px;
   border-radius: 50%;
-  background: #d7004a;
+  background: #FF5A36;
   cursor: pointer;
   border: none;
   margin-top: -6px;
@@ -46,7 +46,7 @@ input[type="range"]::-moz-range-thumb {
   height: 20px;
   width: 20px;
   border-radius: 50%;
-  background: #d7004a;
+  background: #FF5A36;
   cursor: pointer;
   border: none;
 }
