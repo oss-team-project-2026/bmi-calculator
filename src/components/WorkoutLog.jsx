@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import "./WorkoutLog.css";
 
-function WorkoutLog({ onRecordsChange, selectedExercise = "" }) {
+function WorkoutLog({ selectedExercise = "" }) {
    // 운동 기록 상태
   const [records, setRecords] = useState(() => {
         const savedRecords = localStorage.getItem("workoutRecords");
@@ -42,11 +42,10 @@ function WorkoutLog({ onRecordsChange, selectedExercise = "" }) {
   const [weight, setWeight] = useState("");
   // 조회할 날짜 상태
   const [filterDate, setFilterDate] = useState("");
-  // 운동 기록 저장 및 전달
+  // 운동 기록 저장
   useEffect(() => {
     localStorage.setItem("workoutRecords", JSON.stringify(records));
-    onRecordsChange(records);
-  }, [records, onRecordsChange]);
+  }, [records]);
 
   // 다음 기록 ID 저장
   useEffect(() => {

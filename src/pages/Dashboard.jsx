@@ -1,12 +1,11 @@
-
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import ActivityGoal from "../components/ActivityGoal";
 import WorkoutLog from "../components/WorkoutLog";
 import WorkoutTimer from "../components/WorkoutTimer";
 
 const Dashboard = () => {
-  const [workoutRecords, setWorkoutRecords] = useState([]);
+  
 
   // 운동 상세 페이지에서 선택한 운동 이름 전달받기
   const location = useLocation();
@@ -42,16 +41,13 @@ const Dashboard = () => {
 
         {/* 활동 링 및 타이머 */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
-          <ActivityGoal records={workoutRecords} />
+          <ActivityGoal />
           <WorkoutTimer />
         </div>
 
         {/* 운동 기록 */}
         <div id="workout-log" className="mt-4 scroll-mt-20">
-          <WorkoutLog
-            onRecordsChange={setWorkoutRecords}
-            selectedExercise={selectedExercise}
-          />
+          <WorkoutLog selectedExercise={selectedExercise} />
         </div>
 
       </div>
