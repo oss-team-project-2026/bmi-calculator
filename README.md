@@ -23,7 +23,7 @@ Helper는 기존 BMI 계산기 오픈소스 프로젝트를 확장하여
 ### 프로젝트 링크
 
 - GitHub: https://github.com/oss-team-project-2026/bmi-calculator
-- Vercel: https://bmi-calculator-4p8k3jbq0-gmtyh7-9032.vercel.app/
+- Vercel: https://bmi-calculator-six-roan.vercel.app/
 
 ---
 
@@ -240,7 +240,7 @@ npm run build
 Vercel을 활용하여 프로젝트를 배포하였다.
 
 - Deployment URL:
-  https://bmi-calculator-4p8k3jbq0-gmtyh7-9032.vercel.app/
+  https://bmi-calculator-six-roan.vercel.app/
 
 GitHub Repository와 Vercel을 연결하여 프로젝트의 변경 사항을
 배포할 수 있도록 구성하였다.
