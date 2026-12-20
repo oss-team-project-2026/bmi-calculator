@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import {
   Flame,
@@ -30,7 +29,7 @@ function SportBadge({ name, title, Icon, earned, type }) {
   );
 }
 
-function ActivityGoal() {
+function ActivityGoal({ activeTab = "goal" }) {
   // 저장된 운동 목표 불러오기
   const [goals, setGoals] = useState(() => {
     const savedGoals = localStorage.getItem("dailyWorkoutGoals");
@@ -206,245 +205,266 @@ function ActivityGoal() {
 
   return (
     <div className="activity-goal">
-      <h2>오늘의 운동 현황</h2>
 
-      {/* 활동 링 */}
-      <div className="activity-dashboard">
-        <div
-          className="record-ring"
-          style={{
-            background: `conic-gradient(
-              #FF5A36 ${recordProgress}%,
-              #FFF0EB 0
-            )`,
-          }}
-        >
+      {/* 운동 목표 화면 */}
+      <div
+        className={
+          activeTab === "goal"
+            ? "block"
+            : "hidden lg:block"
+        }
+      >
+        <h2>오늘의 운동 현황</h2>
+
+        {/* 활동 링 */}
+        <div className="activity-dashboard">
           <div
-            className="set-ring"
+            className="record-ring"
             style={{
               background: `conic-gradient(
-                #65a30d ${setProgress}%,
-                #ecfccb 0
+                #FF5A36 ${recordProgress}%,
+                #FFF0EB 0
               )`,
             }}
           >
             <div
-              className="rep-ring"
+              className="set-ring"
               style={{
                 background: `conic-gradient(
-                  #0891b2 ${repProgress}%,
-                  #cffafe 0
+                  #65a30d ${setProgress}%,
+                  #ecfccb 0
                 )`,
               }}
             >
-              <div className="ring-center">
-                {Math.round(recordProgress)}%
+              <div
+                className="rep-ring"
+                style={{
+                  background: `conic-gradient(
+                    #0891b2 ${repProgress}%,
+                    #cffafe 0
+                  )`,
+                }}
+              >
+                <div className="ring-center">
+                  {Math.round(recordProgress)}%
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <div className="activity-info">
-          <div>
-            <span>운동 완료</span>
-            <p style={{ color: "#FF5A36" }}>
-              {recordCount} / {recordGoal}개
-            </p>
-          </div>
-
-          <div>
-            <span>운동 세트</span>
-            <p style={{ color: "#65a30d" }}>
-              {totalSets} / {setGoal}세트
-            </p>
-          </div>
-
-          <div>
-            <span>총 반복 횟수</span>
-            <p style={{ color: "#0891b2" }}>
-              {totalReps} / {repGoal}회
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* 오늘의 운동 목표 */}
-      <h3>
-        오늘의 운동 목표
-        <span className="goal-count">
-          {recordCount} / {recordGoal} 완료
-        </span>
-      </h3>
-
-      {/* 운동 목표 목록 */}
-      <div className="daily-goal-list">
-        {todayGoals.length === 0 && (
-          <p className="goal-empty">
-            오늘의 운동 목표를 추가해 주세요.
-          </p>
-        )}
-
-        {todayGoals.map((goal) => (
-          <div
-            key={goal.id}
-            className={`daily-goal-item ${
-              goal.completed ? "completed" : ""
-            }`}
-          >
-            <div className="goal-icon">
-              {goal.completed ? (
-                <Check size={20} />
-              ) : (
-                <Dumbbell size={20} />
-              )}
-            </div>
-
-            <div className="goal-detail">
-              <p className="goal-name">
-                {goal.exercise}
+          <div className="activity-info">
+            <div>
+              <span>운동 완료</span>
+              <p style={{ color: "#FF5A36" }}>
+                {recordCount} / {recordGoal}개
               </p>
-
-              <span>
-                {goal.sets}세트 × {goal.reps}회
-              </span>
             </div>
 
-            <button
-              type="button"
-              className="goal-complete-btn"
-              onClick={() => toggleGoal(goal.id)}
-            >
-              {goal.completed ? "완료 취소" : "완료"}
-            </button>
+            <div>
+              <span>운동 세트</span>
+              <p style={{ color: "#65a30d" }}>
+                {totalSets} / {setGoal}세트
+              </p>
+            </div>
 
-            <button
-              type="button"
-              className="goal-delete-btn"
-              onClick={() => deleteGoal(goal.id)}
-              aria-label="운동 목표 삭제"
-            >
-              <Trash2 size={17} />
-            </button>
+            <div>
+              <span>총 반복 횟수</span>
+              <p style={{ color: "#0891b2" }}>
+                {totalReps} / {repGoal}회
+              </p>
+            </div>
           </div>
-        ))}
+        </div>
+
+        {/* 오늘의 운동 목표 */}
+        <h3>
+          오늘의 운동 목표
+          <span className="goal-count">
+            {recordCount} / {recordGoal} 완료
+          </span>
+        </h3>
+
+        {/* 운동 목표 목록 */}
+        <div className="daily-goal-list">
+          {todayGoals.length === 0 && (
+            <p className="goal-empty">
+              오늘의 운동 목표를 추가해 주세요.
+            </p>
+          )}
+
+          {todayGoals.map((goal) => (
+            <div
+              key={goal.id}
+              className={`daily-goal-item ${
+                goal.completed ? "completed" : ""
+              }`}
+            >
+              <div className="goal-icon">
+                {goal.completed ? (
+                  <Check size={20} />
+                ) : (
+                  <Dumbbell size={20} />
+                )}
+              </div>
+
+              <div className="goal-detail">
+                <p className="goal-name">
+                  {goal.exercise}
+                </p>
+
+                <span>
+                  {goal.sets}세트 × {goal.reps}회
+                </span>
+              </div>
+
+              <button
+                type="button"
+                className="goal-complete-btn"
+                onClick={() => toggleGoal(goal.id)}
+              >
+                {goal.completed ? "완료 취소" : "완료"}
+              </button>
+
+              <button
+                type="button"
+                className="goal-delete-btn"
+                onClick={() => deleteGoal(goal.id)}
+                aria-label="운동 목표 삭제"
+              >
+                <Trash2 size={17} />
+              </button>
+            </div>
+          ))}
+        </div>
+
+        {/* 운동 목표 입력 */}
+        <form className="goal-form" onSubmit={addGoal}>
+          <div className="goal-field full-width">
+            <label htmlFor="goal-exercise">
+              운동 이름
+            </label>
+
+            <input
+              id="goal-exercise"
+              type="text"
+              value={exercise}
+              placeholder="예: 벤치프레스"
+              onChange={(e) => setExercise(e.target.value)}
+              required
+            />
+          </div>
+
+          <div className="goal-field">
+            <label htmlFor="goal-sets">
+              목표 세트 수
+            </label>
+
+            <input
+              id="goal-sets"
+              type="number"
+              min="1"
+              value={sets}
+              placeholder="3"
+              onChange={(e) => setSets(e.target.value)}
+              required
+            />
+          </div>
+
+          <div className="goal-field">
+            <label htmlFor="goal-reps">
+              세트당 반복 횟수
+            </label>
+
+            <input
+              id="goal-reps"
+              type="number"
+              min="1"
+              value={reps}
+              placeholder="10"
+              onChange={(e) => setReps(e.target.value)}
+              required
+            />
+          </div>
+
+          <button type="submit" className="goal-add-btn">
+            <Plus size={17} />
+            운동 목표 추가
+          </button>
+        </form>
       </div>
 
-      {/* 운동 목표 입력 */}
-      <form className="goal-form" onSubmit={addGoal}>
-        <div className="goal-field full-width">
-          <label htmlFor="goal-exercise">
-            운동 이름
-          </label>
+      {/* 배지 화면 */}
+      <div
+        className={
+          activeTab === "badge"
+            ? "block"
+            : "hidden lg:block"
+        }
+      >
 
-          <input
-            id="goal-exercise"
-            type="text"
-            value={exercise}
-            placeholder="예: 벤치프레스"
-            onChange={(e) => setExercise(e.target.value)}
-            required
+        {/* 오늘의 배지 */}
+        <h3>오늘의 배지</h3>
+
+        <div className="activity-badges">
+          <SportBadge
+            name="첫 운동"
+            title="START"
+            Icon={Flame}
+            earned={firstWorkout}
+            type="start"
+          />
+
+          <SportBadge
+            name="목표 달성"
+            title="GOAL"
+            Icon={Target}
+            earned={goalAchieved}
+            type="goal"
+          />
+
+          <SportBadge
+            name="퍼펙트 데이"
+            title="PERFECT"
+            Icon={Trophy}
+            earned={perfectDay}
+            type="perfect"
           />
         </div>
 
-        <div className="goal-field">
-          <label htmlFor="goal-sets">
-            목표 세트 수
-          </label>
+        {/* 나의 배지 보관함 */}
+        <h3>
+          나의 배지 보관함
+          <span className="goal-count">
+            {earnedBadges.length} / 3
+          </span>
+        </h3>
 
-          <input
-            id="goal-sets"
-            type="number"
-            min="1"
-            value={sets}
-            placeholder="3"
-            onChange={(e) => setSets(e.target.value)}
-            required
+        <div className="activity-badges">
+          <SportBadge
+            name="첫 운동"
+            title="START"
+            Icon={Flame}
+            earned={earnedBadges.includes("first")}
+            type="start"
+          />
+
+          <SportBadge
+            name="목표 달성"
+            title="GOAL"
+            Icon={Target}
+            earned={earnedBadges.includes("goal")}
+            type="goal"
+          />
+
+          <SportBadge
+            name="퍼펙트 데이"
+            title="PERFECT"
+            Icon={Trophy}
+            earned={earnedBadges.includes("perfect")}
+            type="perfect"
           />
         </div>
 
-        <div className="goal-field">
-          <label htmlFor="goal-reps">
-            세트당 반복 횟수
-          </label>
-
-          <input
-            id="goal-reps"
-            type="number"
-            min="1"
-            value={reps}
-            placeholder="10"
-            onChange={(e) => setReps(e.target.value)}
-            required
-          />
-        </div>
-
-        <button type="submit" className="goal-add-btn">
-          <Plus size={17} />
-          운동 목표 추가
-        </button>
-      </form>
-
-      {/* 오늘의 배지 */}
-      <h3>오늘의 배지</h3>
-
-      <div className="activity-badges">
-        <SportBadge
-          name="첫 운동"
-          title="START"
-          Icon={Flame}
-          earned={firstWorkout}
-          type="start"
-        />
-
-        <SportBadge
-          name="목표 달성"
-          title="GOAL"
-          Icon={Target}
-          earned={goalAchieved}
-          type="goal"
-        />
-
-        <SportBadge
-          name="퍼펙트 데이"
-          title="PERFECT"
-          Icon={Trophy}
-          earned={perfectDay}
-          type="perfect"
-        />
-      </div>
-
-      {/* 나의 배지 보관함 */}
-      <h3>
-        나의 배지 보관함
-        <span className="goal-count">
-          {earnedBadges.length} / 3
-        </span>
-      </h3>
-
-      <div className="activity-badges">
-        <SportBadge
-          name="첫 운동"
-          title="START"
-          Icon={Flame}
-          earned={earnedBadges.includes("first")}
-          type="start"
-        />
-
-        <SportBadge
-          name="목표 달성"
-          title="GOAL"
-          Icon={Target}
-          earned={earnedBadges.includes("goal")}
-          type="goal"
-        />
-
-        <SportBadge
-          name="퍼펙트 데이"
-          title="PERFECT"
-          Icon={Trophy}
-          earned={earnedBadges.includes("perfect")}
-          type="perfect"
-        />
       </div>
     </div>
   );
