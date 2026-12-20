@@ -31,6 +31,29 @@ const MAJOR_EXERCISE_KEYWORDS = [
   "dip",
 ];
 
+// 로딩 중에 보여줄 회색 카드 (animate-pulse로 깜빡임)
+const SkeletonCard = () => (
+  <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 space-y-3 animate-pulse">
+    <div className="w-full h-44 bg-gray-200 rounded-lg" />
+    <div className="h-4 w-3/4 bg-gray-200 rounded" />
+    <div className="flex gap-1.5">
+      <div className="h-6 w-20 bg-gray-200 rounded-full" />
+      <div className="h-6 w-16 bg-gray-200 rounded-full" />
+    </div>
+    <div className="h-3 w-full bg-gray-200 rounded" />
+    <div className="h-10 w-full bg-gray-200 rounded-lg" />
+  </div>
+);
+
+// 스켈레톤 카드 6개를 실제 카드와 같은 그리드로 배치
+const SkeletonGrid = () => (
+  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    {[1, 2, 3, 4, 5, 6].map((n) => (
+      <SkeletonCard key={n} />
+    ))}
+  </div>
+);
+
 // 운동의 부위 목록을 소문자 배열로 반환
 const getBodyParts = (item) =>
   (item.bodyParts || []).map((part) => part.toLowerCase());
@@ -84,10 +107,12 @@ const ExerciseSearch = () => {
       return;
     }
 
+    // 입력하자마자 검색 중 상태로 바꿔서, 350ms 기다리는 동안에도 스켈레톤 표시
+    setSearching(true);
+    setSearchError("");
+
     const controller = new AbortController();
     const timerId = setTimeout(async () => {
-      setSearching(true);
-      setSearchError("");
       try {
         const response = await fetch(
           `${API_BASE_URL}/exercises/search?search=${encodeURIComponent(trimmed)}`,
@@ -102,7 +127,8 @@ const ExerciseSearch = () => {
         if (err.name === "AbortError") return;
         setSearchError(err.message || "운동 검색 중 문제가 발생했습니다.");
       } finally {
-        setSearching(false);
+        // 취소된 요청이 다음 검색의 로딩 상태를 끄지 않도록 확인
+        if (!controller.signal.aborted) setSearching(false);
       }
     }, 350);
 
@@ -135,7 +161,12 @@ const ExerciseSearch = () => {
     <div className="bg-white p-6 rounded-lg shadow-md border border-gray-200">
       <h2 className="text-2xl font-bold text-gray-800 mb-4">운동 검색</h2>
 
-      {loading && <p className="text-gray-600">운동 데이터를 불러오는 중...</p>}
+      {loading && (
+        <div className="space-y-4">
+          <p className="text-sm text-gray-500">운동 데이터를 불러오는 중...</p>
+          <SkeletonGrid />
+        </div>
+      )}
 
       {!loading && error && (
         <p className="text-red-600 font-medium">오류: {error}</p>
@@ -148,7 +179,7 @@ const ExerciseSearch = () => {
             value={searchKeyword}
             onChange={(e) => setSearchKeyword(e.target.value)}
             placeholder="운동 이름 검색 (예: push up, squat, curl)..."
-            className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary"
           />
 
           <div className="flex flex-wrap gap-2">
@@ -168,16 +199,17 @@ const ExerciseSearch = () => {
             ))}
           </div>
 
-          {searching && (
-            <p className="text-sm text-gray-500">전체 운동 데이터에서 검색 중...</p>
-          )}
           {searchError && <p className="text-sm text-red-600">{searchError}</p>}
 
           <p className="text-sm text-gray-600">
-            {hasSearchKeyword ? "검색 결과" : "표시 중"}: {prioritizedExercises.length}개
+            {searching
+              ? "전체 운동 데이터에서 검색 중..."
+              : `${hasSearchKeyword ? "검색 결과" : "표시 중"}: ${prioritizedExercises.length}개`}
           </p>
 
-          {prioritizedExercises.length === 0 ? (
+          {searching ? (
+            <SkeletonGrid />
+          ) : prioritizedExercises.length === 0 ? (
             <p className="text-gray-500 py-4">조건에 맞는 운동이 없습니다.</p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
