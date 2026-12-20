@@ -24,9 +24,9 @@ function DashboardNav({ activeTab, onTabChange }) {
             type="button"
             onClick={() => onTabChange(id)}
             aria-pressed={activeTab === id}
-            className={`flex flex-col items-center justify-center gap-1 py-3 ${
+            className={`flex flex-col items-center justify-center gap-1 py-3 m-1 rounded-xl ${
               activeTab === id
-                ? "text-primary font-bold"
+                ? "bg-primary-soft text-primary font-bold"
                 : "text-gray-500"
             }`}
           >
