@@ -10,18 +10,18 @@ const GenderSelector = ({ selectedGender, onGenderChange }) => {
           onClick={() => onGenderChange("Man")}
           className={`flex flex-col items-center gap-2 p-4 rounded-3xl cursor-pointer transition-all duration-200 w-32 h-32 justify-center ${
             selectedGender === "Man"
-              ? "bg-blue-100 border-2 border-blue-500 shadow-md"
+              ? "bg-primary-soft border-2 border-primary shadow-md"
               : "bg-gray-100 border-2 border-transparent hover:bg-gray-200/70"
           }`}
         >
           <div
             className={`w-14 h-14 rounded-full flex items-center justify-center ${
-              selectedGender === "Man" ? "bg-blue-200" : "bg-gray-200"
+              selectedGender === "Man" ? "bg-white" : "bg-gray-200"
             }`}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              className="h-8 w-8 text-blue-600"
+              className={`h-8 w-8 ${selectedGender === "Man" ? "text-primary" : "text-gray-500"}`}
               viewBox="0 0 20 20"
               fill="currentColor"
             >
@@ -40,18 +40,18 @@ const GenderSelector = ({ selectedGender, onGenderChange }) => {
           onClick={() => onGenderChange("Woman")}
           className={`flex flex-col items-center gap-2 p-4 rounded-3xl cursor-pointer transition-all duration-200 w-32 h-32 justify-center ${
             selectedGender === "Woman"
-              ? "bg-pink-100 border-2 border-pink-500 shadow-md"
+              ? "bg-primary-soft border-2 border-primary shadow-md"
               : "bg-gray-100 border-2 border-transparent hover:bg-gray-200/70"
           }`}
         >
           <div
             className={`w-14 h-14 rounded-full flex items-center justify-center ${
-              selectedGender === "Woman" ? "bg-pink-200" : "bg-gray-200"
+              selectedGender === "Woman" ? "bg-white" : "bg-gray-200"
             }`}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              className="h-8 w-8 text-pink-600"
+              className={`h-8 w-8 ${selectedGender === "Woman" ? "text-primary" : "text-gray-500"}`}
               viewBox="0 0 20 20"
               fill="currentColor"
             >
