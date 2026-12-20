@@ -54,7 +54,7 @@ const BMIPage = () => {
   // Fungsi calculate BMI
   const calculateBMI = () => {
     if (!name.trim()) {
-      setError("Please insert your name.");
+      setError("이름을 입력해주세요.");
       return;
     }
     setError("");
@@ -112,9 +112,9 @@ const BMIPage = () => {
     <div className="font-sans p-4 sm:p-6 lg:p-8">
       <div className="max-w-6xl mx-auto">
         <header className="text-center mb-6">
-          <h1 className="text-4xl font-extrabold text-gray-800">Calculator BMI</h1>
+          <h1 className="text-4xl font-extrabold text-ink">BMI 계산</h1>
           <p className="text-gray-600 mt-2">
-            Body mass index (BMI) is a measure of body fat based on height and weight that applies to man and woman.
+            BMI(체질량지수)는 키와 몸무게로 계산하는 비만도 지표예요.
           </p>
         </header>
 
@@ -126,16 +126,16 @@ const BMIPage = () => {
 
               <div>
                 <label htmlFor="name" className="block text-gray-800 font-semibold mb-2">
-                  Name
+                  이름
                 </label>
                 <input
                   type="text"
                   id="name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Input your name.."
+                  placeholder="이름을 입력하세요"
                   className={`w-full p-3 border rounded-lg focus:outline-none focus:ring-2 transition ${
-                    error ? "border-red-500 focus:ring-red-500" : "border-gray-300 focus:ring-blue-500"
+                    error ? "border-red-500 focus:ring-red-500" : "border-gray-300 focus:ring-primary/40 focus:border-primary"
                   }`}
                 />
                 {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
@@ -143,7 +143,7 @@ const BMIPage = () => {
 
               <div>
                 <label htmlFor="height" className="block text-gray-800 font-semibold mb-2">
-                  Height :{" "}
+                  키(cm) :{" "}
                   <input
                     type="number"
                     value={height.toString()}
@@ -172,7 +172,8 @@ const BMIPage = () => {
 
               <div className="flex flex-col sm:flex-row gap-6">
                 <Counter
-                  label="Weight (kg)"
+                  label="몸무게"
+                  unit="kg"
                   value={weight}
                   onIncrement={() => setWeight((w) => w + 1)}
                   onDecrement={() => setWeight((w) => (w > 0 ? w - 1 : 0))}
@@ -182,7 +183,7 @@ const BMIPage = () => {
                 />
 
                 <Counter
-                  label="Age"
+                  label="나이"
                   value={age}
                   onIncrement={() => setAge((a) => a + 1)}
                   onDecrement={() => setAge((a) => (a > 0 ? a - 1 : 0))}
@@ -197,7 +198,7 @@ const BMIPage = () => {
                 className="w-full bg-primary text-white font-bold text-lg py-3 px-6 rounded-lg hover:bg-primary-dark transition-transform transform hover:scale-105
                 focus:outline-none focus:ring-4 focus:ring-primary/40"
               >
-                Calculate BMI
+                BMI 계산하기
               </button>
             </div>
           </div>

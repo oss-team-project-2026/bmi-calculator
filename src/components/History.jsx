@@ -65,7 +65,7 @@ const History = ({ history = [], onDeleteItem, onClearAll }) => {
         <button
           type="button"
           onClick={onClearAll}
-          className="w-full mt-4 bg-red-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-red-700 transition-colors"
+          className="w-full mt-4 border border-red-200 text-red-600 font-semibold py-2 px-4 rounded-lg hover:bg-red-50 transition-colors"
         >
           전체 기록 삭제
         </button>
