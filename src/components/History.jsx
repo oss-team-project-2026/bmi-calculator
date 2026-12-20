@@ -1,5 +1,13 @@
 import React from "react";
 
+// 저장된 영어 분류 값을 화면에는 한국어로 표시
+const CATEGORY_LABELS = {
+  Underweight: "저체중",
+  "Normal Weight": "정상 체중",
+  Overweight: "과체중",
+  Obese: "비만",
+};
+
 const History = ({ history = [], onDeleteItem, onClearAll }) => {
   if (history.length === 0) {
     return (
@@ -33,7 +41,7 @@ const History = ({ history = [], onDeleteItem, onClearAll }) => {
                 )}
               </p>
               <p className="text-sm text-gray-700 font-medium">
-                BMI {Number(item.bmi).toFixed(1)} · {item.category}
+                BMI {Number(item.bmi).toFixed(1)} · {CATEGORY_LABELS[item.category] || item.category}
               </p>
               {(item.height || item.weight || item.createdAt) && (
                 <p className="text-xs text-gray-400">

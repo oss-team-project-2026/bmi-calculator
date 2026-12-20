@@ -4,6 +4,7 @@ import GenderSelector from "../components/GenderSelector";
 import Counter from "../components/Counter";
 import BMIResult from "../components/BMIResult";
 import History from "../components/History";
+import BMITrend from "../components/BMITrend";
 
 // BMI 계산 페이지 (기존 App.jsx의 BMI 기능을 그대로 옮김)
 const BMIPage = () => {
@@ -207,6 +208,8 @@ const BMIPage = () => {
           <div className="space-y-6">
             {/* 운동 검색 페이지(/exercises)로 이동 */}
             <BMIResult bmi={bmi} category={category} onGoToExercise={() => navigate("/exercises")} />
+            {/* 같은 사람의 최근 기록으로 BMI 변화 표시 */}
+            <BMITrend history={history} />
             <History history={history} onDeleteItem={deleteHistoryItem} onClearAll={clearHistory} />
           </div>
         </div>
